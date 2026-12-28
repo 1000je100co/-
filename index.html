@@ -132,7 +132,7 @@ cv.onpointerdown = e => {
   tap = { x: (e.clientX - r.left) * 960 / r.width, y: (e.clientY - r.top) * 540 / r.height };
 };
 
-const RECOIL = 14, DELAY = 18, RELOAD = 90; // 반동 세기, 발사 간격, 재장전(프레임)
+const RECOIL = 14, DELAY = 18, RELOAD = 70; // 반동 세기, 발사 간격, 재장전(프레임)
 // solids:[x,y,너비,높이]  spikes:[x,너비]  foes:[x,체력]
 const STAGES = [
   { name: '아래로 쏘면 뛰어오른다', w: 2200, solids: [[0,460,900,80],[1040,460,1160,80],[500,390,60,70],[1400,320,60,140]], foes: [[700,3],[1100,3],[1250,3],[1650,3],[1800,3,1],[1950,6]] },
@@ -286,7 +286,7 @@ function update() {
     }
     let walk = f.ranged && !f.boss ? 0 : f.vx, step = walk + f.kx;
     if (!f.boss && f.ground && step && !footing(f, step > 0 ? f.x + f.w + step : f.x + step)) {
-      f.vx = -f.vx; step = f.kx = 0; // 구멍·가시 앞에서는 멈추고 돌아섬
+      walk = f.vx = -f.vx; step = f.kx = 0; // 구멍·가시 앞에서는 멈추고 돌아섬
     }
     f.vx = step; f.vy += 0.6;
     const keep = walk, { ground, wall } = move(f);
