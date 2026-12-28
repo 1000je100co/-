@@ -11,12 +11,16 @@ p{margin:8px;font-size:14px}
 #pad{display:none;justify-content:space-between;padding:8px}
 button{width:56px;height:56px;margin:2px;border:2px solid #fff;border-radius:50%;background:none;color:#fff}
 @media(pointer:coarse){#pad{display:flex}}
+#pad{display:flex;position:fixed;left:0;right:0;bottom:0;justify-content:space-between;align-items:flex-end;padding:10px max(10px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));pointer-events:none}
+button{pointer-events:auto;width:clamp(56px,14vmin,88px);height:clamp(56px,14vmin,88px);margin:3px;border:2px solid #fff;border-radius:50%;background:#1d2238aa;color:#fff;font-size:16px;font-weight:bold;touch-action:none;-webkit-user-select:none;-webkit-touch-callout:none}
+button:active{background:#e00}
+canvas{max-height:100vh;max-height:100dvh}
 </style>
 </head>
 <body>
 <canvas id="c" width="960" height="540"></canvas>
 <p>이동 ← →　점프 Z(2단)　돌진 X　스킬 C　다시 시작 R</p>
-<div id="pad">
+<div id="pad" oncontextmenu="return false">
 <div><button data-k="ArrowLeft">◀</button><button data-k="ArrowRight">▶</button></div>
 <div><button data-k="KeyC">스킬</button><button data-k="KeyX">돌진</button><button data-k="KeyZ">점프</button><button data-k="KeyR">재시작</button></div>
 </div>
