@@ -114,7 +114,7 @@ function hurt() {
 
 function fire(a) {
   if (p.cd || !p.ammo) return;
-  const cx = p.x + p.w / 2, cy = p.y + 60, dx = Math.cos(a), dy = Math.sin(a);
+  const cx = p.x + p.w / 2, cy = p.y + 71, dx = Math.cos(a), dy = Math.sin(a);
   p.aim = a; p.cd = DELAY; p.red = 18; p.ammo--;
   if (Math.abs(dx) > 0.1) p.dir = Math.sign(dx);
   for (let i = -3; i <= 3; i++) {
@@ -133,7 +133,7 @@ function update() {
   const up = (keys.ArrowDown ? 1 : 0) - (keys.ArrowUp ? 1 : 0);
   if (axis) p.dir = Math.sign(axis);
   if (shotAim !== null) fire(shotAim);
-  else if (tap) fire(Math.atan2(tap.y - (p.y + 60), tap.x + cam - (p.x + p.w / 2)));
+  else if (tap) fire(Math.atan2(tap.y - (p.y + 71), tap.x + cam - (p.x + p.w / 2)));
   else if (hit.KeyX) fire(Math.atan2(1, axis * 0.6));
   else if (hit.KeyZ || hit.Space) fire(up ? Math.atan2(up, axis) : p.dir > 0 ? 0 : Math.PI);
   tap = shotAim = null;
@@ -199,18 +199,15 @@ function draw() {
   for (const s of shots) box('#222', s.x, s.y, s.w, s.h);
   if (aimStick.on && Math.hypot(aimStick.x, aimStick.y) > 0.3) { // 조준선
     const a = Math.atan2(aimStick.y, aimStick.x);
-    for (let d = 70; d < 260; d += 24) box('#e00', p.x + p.w / 2 + Math.cos(a) * d - 3, p.y + 60 + Math.sin(a) * d - 3, 6, 6);
+    for (let d = 70; d < 260; d += 24) box('#e00', p.x + p.w / 2 + Math.cos(a) * d - 3, p.y + 71 + Math.sin(a) * d - 3, 6, 6);
   }
 
   if (p.inv % 8 < 4) {
     g.save(); g.translate(p.x + p.w / 2, p.y);
     g.save(); g.scale(p.dir, 1);
-    const step = p.vx && !p.vy ? Math.sin(performance.now() / 60) * 8 : 0;
-    g.strokeStyle = '#111'; g.lineWidth = 5; g.lineCap = 'round';
-    g.beginPath(); g.moveTo(-8, 74); g.lineTo(-10 + step, 88); g.moveTo(14, 74); g.lineTo(16 - step, 88); g.stroke();
-    g.drawImage(p.red ? skill : normal, -62, -24, 110, 103);
+    g.drawImage(p.red ? skill : normal, -62, -13, 110, 103);
     g.restore();
-    g.translate(0, 62);
+    g.translate(0, 73);
     g.rotate(p.red ? p.aim : p.dir > 0 ? 0 : Math.PI);
     if (p.red ? Math.cos(p.aim) < 0 : p.dir < 0) g.scale(1, -1);
     const kick = p.red > 10 ? p.red - 10 : 0;
