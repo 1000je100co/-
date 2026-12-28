@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>토끼 신사의 야근 탈출</title>
+<style>
+body{margin:0;background:#1d2238;color:#fff;font-family:system-ui,sans-serif;text-align:center;touch-action:none;user-select:none}
+canvas{width:min(100vw,160vh);aspect-ratio:16/9;display:block;margin:auto;background:#cfe3f0}
+p{margin:8px;font-size:14px}
+#pad{display:none;justify-content:space-between;padding:8px}
+button{width:56px;height:56px;margin:2px;border:2px solid #fff;border-radius:50%;background:none;color:#fff}
+@media(pointer:coarse){#pad{display:flex}}
+</style>
+</head>
+<body>
+<canvas id="c" width="960" height="540"></canvas>
+<p>이동 ← →　점프 Z(2단)　돌진 X　스킬 C　다시 시작 R</p>
+<div id="pad">
+<div><button data-k="ArrowLeft">◀</button><button data-k="ArrowRight">▶</button></div>
+<div><button data-k="KeyC">스킬</button><button data-k="KeyX">돌진</button><button data-k="KeyZ">점프</button><button data-k="KeyR">재시작</button></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
